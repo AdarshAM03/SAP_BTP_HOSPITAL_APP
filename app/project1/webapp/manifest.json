@@ -129,6 +129,17 @@
                       "enabled": true,
                       "requiresSelection": false,
                       "text": "Custom Create"
+                    },
+                    "777": {
+                      "press": "project1.ext.controller.CreateAJAX.AjaxCreate",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "AJAX Create",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "4"
+                      }
                     }
                   }
                 }

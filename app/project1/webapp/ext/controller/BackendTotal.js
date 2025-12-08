@@ -33,11 +33,7 @@ sap.ui.define([
                 MessageBox.success("total is = " + total)
             }else{
                 MessageBox.warning(`Patient dont have any visits`)
-            }
-
-
-
-            } catch (e) {
+            }} catch (e) {
                 MessageToast.show("Error calling function: " + e.message);
             }
         }
