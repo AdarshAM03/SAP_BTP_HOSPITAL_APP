@@ -52,7 +52,7 @@ module.exports = cds.service.impl(async function () {
     this.on('total', async (req) => {
         debugger;
 
-        const { pId } = req.data;
+        const  pId  = String(req.data.pId);
         const result = await SELECT('Visits').where({ pId: pId });
 
         let sum = 0;

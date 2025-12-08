@@ -14,33 +14,33 @@ sap.ui.define([
 
             if (!this._oDialog) {
 
-                // Build Dialog
+                
                 this._oDialog = new Dialog({
                     title: "Create Patient",
                     content: new VBox({
                         items: [
 
-                            // Name
+                            
                             new Label({ text: "Patient Name" }),
                             new Input("nameInput", { placeholder: "Enter Name" }),
 
-                            // Age
+                            
                             new Label({ text: "Age" }),
                             new Input("ageInput", {
                                 placeholder: "Enter Age",
                                 type: "Number"
                             }),
 
-                            // Phone
+                            
                             new Label({ text: "Phone Number" }),
                             new Input("phoneInput", { placeholder: "Enter Phone" })
                         ]
                     }),
 
-                    // Footer Buttons (Save + Save as Draft + Cancel)
+                    
                     buttons: [
 
-                        // Save Button
+                        
                         new Button({
                             text: "Save",
                             type: "Emphasized",
@@ -55,7 +55,7 @@ sap.ui.define([
                             }.bind(this)
                         }),
 
-                        // Save as Draft Button
+                        
                         new Button({
                             text: "Save as Draft",
                             type: "Default",
@@ -91,7 +91,7 @@ sap.ui.define([
                             }.bind(this)
                         }),
 
-                        // Cancel Button
+                        
                         new Button({
                             text: "Cancel",
                             press: function () {

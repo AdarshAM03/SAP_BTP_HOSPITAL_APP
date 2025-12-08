@@ -81,6 +81,48 @@ annotate service.Patients with @(
             Label : 'Status',
         },
     ],
+    UI.SelectionFields : [
+        pName,
+    ],
+    UI.SelectionPresentationVariant #table : {
+        $Type : 'UI.SelectionPresentationVariantType',
+        PresentationVariant : {
+            $Type : 'UI.PresentationVariantType',
+            Visualizations : [
+                '@UI.LineItem',
+            ],
+            SortOrder : [
+                {
+                    $Type : 'Common.SortOrderType',
+                    Property : pId,
+                    Descending : false,
+                },
+            ],
+        },
+        SelectionVariant : {
+            $Type : 'UI.SelectionVariantType',
+            SelectOptions : [
+            ],
+        },
+    },
+    UI.SelectionPresentationVariant #table1 : {
+        $Type : 'UI.SelectionPresentationVariantType',
+        PresentationVariant : {
+            $Type : 'UI.PresentationVariantType',
+            Visualizations : [
+                '@UI.LineItem',
+            ],
+        },
+        SelectionVariant : {
+            $Type : 'UI.SelectionVariantType',
+            SelectOptions : [
+            ],
+        },
+    },
+    UI.HeaderInfo : {
+        TypeName : 'PatientDetails',
+        TypeNamePlural : 'PatientDetails',
+    },
 );
 
 annotate service.Visits with @(
@@ -112,4 +154,14 @@ annotate service.Visits with @(
         },
     ]
 );
+
+annotate service.Patients with {
+    pName @(
+        Common.Label : 'Name Search',
+        )
+};
+
+annotate service.Patients with {
+    pAge @Common.Label : 'Age'
+};
 
