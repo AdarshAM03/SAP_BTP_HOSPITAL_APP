@@ -124,7 +124,7 @@
                     "selectionLimit": 0,
                     "widthIncludingColumnHeader": true,
                     "creationMode": {
-                      "name": "CreationDialog"
+                      "name": "NewPage"
                     }
                   },
                   "actions": {
@@ -198,6 +198,18 @@
                       }
                     }
                   }
+                },
+                "body": {
+                  "sections": {
+                    "UserForm": {
+                      "template": "project1.ext.fragment.UserForm",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Visits"
+                      },
+                      "title": "User Details"
+                    }
+                  }
                 }
               }
             }
@@ -236,7 +248,7 @@
   "sap.fe": {
     "app": {
       "hideDraft": {
-        "enabled": true
+        "enabled": false
       }
     }
   }

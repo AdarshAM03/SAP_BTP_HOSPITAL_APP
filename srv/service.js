@@ -83,28 +83,41 @@ module.exports = cds.service.impl(async function () {
             req.error(400, "Patient Phone number length should be 10 digits");
         }
         //  req.data.pId = `peol${random4}`
-        req.data.pName = "Adarsh"
+       // req.data.pName = "Adarsh"
     });
 
 
     this.after("CREATE", Patients, (data, req) => {
+        debugger
         req.info(200, `Patient ${data.pName} created successfully`);
     });
 
 
     this.before("READ", Patients, (req) => {
+        
         console.log("Welcome! Fetching patient records...");
     });
 
 
     this.on("READ", Patients, async (req) => {
-
         const db = await cds.connect.to("db");
         return db.run(req.query);
     });
 
+    this.after("READ",Patients,(data)=>{
+    //     debugger
+    //     const patients = Array.isArray(data) ? data : [data];
+
+    // for (const p of patients) {
+    //   if (p.pPhone) {
+        
+    //     p.pPhone = p.pPhone.replace(/\d(?=\d{4})/g, '*');
+    //   }
+    // }
+    })
+
     this.after("UPDATE", Patients, (data, req) => {
         debugger
-        req.info(200, `Patient ${data.pCity} Edited successfully`);
+        req.info(200, `Patient ${data.pName} Edited successfully`);
     });
 });

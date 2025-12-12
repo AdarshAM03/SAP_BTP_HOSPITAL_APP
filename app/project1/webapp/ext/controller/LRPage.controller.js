@@ -13,9 +13,14 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 				// you can access the Fiori elements extensionAPI via this.base.getExtensionAPI
 				debugger
 				var oModel = this.base.getExtensionAPI().getModel();
-				//sap.ui.core.Element.getElementById("project1::PatientsList--fe::table::Patients::LineItem::StandardAction::Create").setVisible(false)
+				sap.ui.core.Element.getElementById("project1::PatientsList--fe::table::Patients::LineItem::StandardAction::Create").setVisible(false)
 			},
-			
+			routing:{
+				onBeforeNavigation: async function(){
+					debugger
+
+				}
+			}
 		}
 	});
 });

@@ -1,0 +1,57 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:macros="sap.fe.macros">
+	<VBox core:require="{ handler: 'project1/ext/fragment/UserForm'}">
+	<!-- Name Label -->
+        <Label text="Name" />
+
+        <!-- Name Input -->
+        <Input
+		id="nameIp"
+            placeholder="Enter name"
+            width="100%" />
+
+        <!-- Spacing -->
+        <ToolbarSpacer />
+		<Label text="Age" />
+
+        <!-- Name Input -->
+        <Input
+		id="ageIp"
+            placeholder="Enter Age"
+            width="100%" />
+
+        <!-- Spacing -->
+        <ToolbarSpacer />
+		
+		<Label text="Email" />
+
+        <!-- Name Input -->
+        <Input
+		id="emailIp"
+            placeholder="Enter Email"
+            width="100%" />
+
+        <!-- Spacing -->
+        <ToolbarSpacer />
+		<Label text="City" />
+
+        <!-- Name Input -->
+        <Input
+		id="cityIp"
+            placeholder="Enter City"
+            width="100%" />
+
+        <!-- Spacing -->
+        <ToolbarSpacer />
+		<Label text="Country" />
+
+        <!-- Name Input -->
+        <Input
+		id="countryId"
+            placeholder="Enter Country"
+            width="100%" />
+
+        <!-- Spacing -->
+        <ToolbarSpacer />
+		<Button text="Print Console" press="handler.onPress" />
+	</VBox>
+</core:FragmentDefinition>

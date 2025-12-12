@@ -1,4 +1,4 @@
-sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExtension) {
+sap.ui.define(['sap/ui/core/mvc/ControllerExtension',"sap/m/MessageBox"], function (ControllerExtension,MessageBox) {
 	'use strict';
 
 	return ControllerExtension.extend('project1.ext.controller.Obj2controller', {
@@ -13,88 +13,83 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 			onInit: function () {
 
 				// you can access the Fiori elements extensionAPI via this.base.getExtensionAPI
+				debugger
 				var oModel = this.base.getExtensionAPI().getModel();
 				//debugger
 			},
-			
+
 			editFlow: {
 				onBeforeEdit: function (oContext) {
-					
+					debugger
 
+				},
+				onAfterEdit: function (oContext) {
+					debugger
 
-					// 	const status = sap.ui.core.Element.getElementById("project1::PatientsObjectPage--fe::FormContainer::GeneratedFacet1::FormElement::DataField::Status::Field-display").getText()
-
-					// 	console.log("Status:", status);
-
-					// 	if (status === "unverified") {
-					// 		const oEditButton = sap.ui.core.Element.getElementById(
-					// 			"project1::PatientsObjectPage--fe::StandardAction::Edit").setEnabled(flase)
-					// 	}
-					// }
 				}
 			},
 
 			routing: {
-	// 			onBeforeBinding: function (oContext) {
-					
-	// 				console.log("Before Binding", oContext);
-	// 			},
-	// 			onAfterBinding: async function (oContext) {
-					
+				onBeforeBinding: function (oContext) {
+					debugger
+					console.log("Before Binding", oContext);
+				},
+				onAfterBinding: async function (oContext) {
+					const data = await oContext.requestObject()
+						debugger
 
-	// 				// Wait for FE to finish creating controls
-	// 				//setTimeout(() => {
-	// 				const status1 = await oContext.requestObject();
-	// 				// 1. Get the table
-	// 				const oTable = sap.ui.getCore().byId(
-	// 					"project1::PatientsObjectPage--fe::table::patientsTovisits::LineItem::Visits-innerTable"
-	// 				);
+					// 				// Wait for FE to finish creating controls
+					// 				//setTimeout(() => {
+					// 				const status1 = await oContext.requestObject();
+					// 				// 1. Get the table
+					// 				const oTable = sap.ui.getCore().byId(
+					// 					"project1::PatientsObjectPage--fe::table::patientsTovisits::LineItem::Visits-innerTable"
+					// 				);
 
-	// 				if (!oTable) {
-	// 					console.log("Child table not found yet!");
-	// 					return;
-	// 				}
+					// 				if (!oTable) {
+					// 					console.log("Child table not found yet!");
+					// 					return;
+					// 				}
 
-	// 				// 2. Get binding for rows
-	// 				const oBinding = oTable.getBinding("items");
+					// 				// 2. Get binding for rows
+					// 				const oBinding = oTable.getBinding("items");
 
-	// 				if (!oBinding) {
-	// 					console.log("Child table binding not ready!");
-	// 					return;
+					// 				if (!oBinding) {
+					// 					console.log("Child table binding not ready!");
+					// 					return;
 
-	// 				}
-	// 				oBinding.attachEventOnce("dataReceived", async () => {
-	// 					debugger
-	// 					const contexts = binding.getContexts(); // NOW it has values
+					// 				}
+					// 				oBinding.attachEventOnce("dataReceived", async () => {
+					// 					debugger
+					// 					const contexts = binding.getContexts(); // NOW it has values
 
-	// 					const childData = await Promise.all(
-	// 						contexts.map(c => c.requestObject())
-	// 					);
-
-						
-	// 					console.log("Child table rows:", childData);
+					// 					const childData = await Promise.all(
+					// 						contexts.map(c => c.requestObject())
+					// 					);
 
 
+					// 					console.log("Child table rows:", childData);
 
-	// 					// 3. Get loaded data
-	// 					// const aRows =  oBinding.getCurrentContexts().map(c => c.getObject());
 
-	// 					// console.log("Child table rows:", aRows);
 
-	// 					// // ---- Now you can check status of rows ----
-	// 					// const hasUnverified = aRows.some(r => r.patientStatus === "unverified");
+					// 					// 3. Get loaded data
+					// 					// const aRows =  oBinding.getCurrentContexts().map(c => c.getObject());
 
-	// 					// if (hasUnverified) {
-	// 					// 	const oEditButton = sap.ui.getCore().byId(
-	// 					// 		"patient::patientObjectPage--fe::StandardAction::Edit"
-	// 					// 	);
-	// 					// 	if (oEditButton) oEditButton.setEnabled(false);
-	// 					//	}
+					// 					// console.log("Child table rows:", aRows);
 
-	// 					//}, 300);  // small delay to ensure table is rendered
-	// 				}
-	// )}
-			},
+					// 					// // ---- Now you can check status of rows ----
+					// 					// const hasUnverified = aRows.some(r => r.patientStatus === "unverified");
+
+					// 					// if (hasUnverified) {
+					// 					// 	const oEditButton = sap.ui.getCore().byId(
+					// 					// 		"patient::patientObjectPage--fe::StandardAction::Edit"
+					// 					// 	);
+					// 					// 	if (oEditButton) oEditButton.setEnabled(false);
+					// 					//	}
+
+					// 					}, 300);  // small delay to ensure table is rendered
+				},
+}
 
 			// onAfterBinding: async function (oContext,oEvent) {
 			// 	debugger
@@ -114,7 +109,7 @@ sap.ui.define(['sap/ui/core/mvc/ControllerExtension'], function (ControllerExten
 			// 	}
 			// },
 			// onPageReady: function (oEvent) {
-				
+
 			// 	console.log("Page is fully initialized!");
 			// }
 		},

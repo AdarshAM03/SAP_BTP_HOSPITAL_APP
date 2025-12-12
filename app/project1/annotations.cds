@@ -79,6 +79,13 @@ annotate service.Patients with @(
             $Type : 'UI.DataField',
             Value : Status,
             Label : 'Status',
+            Criticality : StstusCriticality,
+            CriticalityRepresentation : #WithIcon,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : StstusCriticality,
+            Label : 'StstusCriticality',
         },
     ],
     UI.SelectionFields : [
@@ -123,6 +130,22 @@ annotate service.Patients with @(
         TypeName : 'PatientDetails',
         TypeNamePlural : 'PatientDetails',
     },
+    UI.DataPoint #pAge : {
+        Value : pAge,
+        Visualization : #Progress,
+        TargetValue : 100,
+    },
+    UI.DataPoint #pAge1 : {
+        Value : pAge,
+        Visualization : #Progress,
+        TargetValue : 100,
+    },
+    UI.DataPoint #pAge2 : {
+        Value : pAge,
+        Visualization : #Progress,
+        TargetValue : 52,
+        Criticality : pAge,
+    },
 );
 
 annotate service.Visits with @(
@@ -162,6 +185,8 @@ annotate service.Patients with {
 };
 
 annotate service.Patients with {
-    pAge @Common.Label : 'Age'
+    pAge @(
+        Common.Label : 'Age',
+        )
 };
 

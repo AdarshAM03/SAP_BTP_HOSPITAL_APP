@@ -16,6 +16,7 @@ entity Patients{
     pPhone : String;
     pCity : String;
     Status:String @default : 'unverified';
+    StstusCriticality:Integer;
     patientsTovisits : Composition of many Visits on patientsTovisits.visitsTopatients = $self;
 }
 
